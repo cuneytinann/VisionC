@@ -1,0 +1,7 @@
+# T2T-CHM13 v2.0 ilk olcum (2026-12-10). Girdi: chm13v2.0.fa (3156259703 bayt; gz sha256 f274b0ee8bc1bca18d231d0eb80d764650d7f02d1fe07c43819e21168224304d)
+# VisionC v0.9 (kod/visionc.c sha256 73797af8233a79c9), gcc -O3 -march=native, secenek -1
+sikistirma: SONUC mod=c surum=0.9 kip=dna boy=3156259703 n=3117292070 bayt=617785699 bpb=1.585442 sure_s=1621.1 tepe_MB=3882.4 H=20 K=20 T=20 S=1
+acma (ikinci deneme; ilki bellek sinirinda olduruldu, yaninda NAF + zstd kosuyordu): SONUC mod=d surum=0.9 kip=dna boy=3156259703 n=3117292070 sure_s=1960.9 tepe_MB=3862.5 ozet=tamam
+cmp: AYNI
+NAF (ennaf --level 22, commit 2c8684c1): ennaf22 cikis=0 sure=2734s boy=659114290
+zstd -19 --long=27 -T1: 46 dakikada bitmedi (cikti o anda 484 MB), durduruldu

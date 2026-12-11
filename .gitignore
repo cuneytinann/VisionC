@@ -1,0 +1,13 @@
+# Derleme ve çalışma çıktıları
+visionc
+visionc.exe
+*.o
+*.vc
+*.vctmp
+__pycache__/
+
+# Yerel yardımcılar (depoya girmez)
+/baglan.bat
+/gonder.bat
+/gecmisi_temizle.bat
+/esitle.bat

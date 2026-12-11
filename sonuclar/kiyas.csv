@@ -1,0 +1,150 @@
+zaman,veri,veri_sha,n_baz,arac,ayar,surum,bayt,bit_baz,sikistirma_sn,acma_sn,sikistirma_mb,acma_mb,geri_acma,makine
+2026-12-07 08:29,mito,efde32a220333863,15354,dnacm,zincir:TACG ir=1,dnacm.c:23a1089c86,3219,1.6772,0.2,0.2,403,403,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 08:29,mito,efde32a220333863,15354,xz,-9e,xz_(XZ_Utils)_5.4.5,4028,2.0987,0.0,0.0,16,16,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 08:29,mito,efde32a220333863,15354,jarvis3,-l 7,jarvis3:519b431095,3862,2.0122,0.0,0.0,33,33,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 08:29,mito,efde32a220333863,15354,jarvis3,-l 16,jarvis3:519b431095,3302,1.7205,0.0,0.0,31,31,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 08:29,mito,efde32a220333863,15354,jarvis3,-l 26,jarvis3:519b431095,3279,1.7085,0.0,0.0,51,51,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 08:29,mito,efde32a220333863,15354,jarvis3,-l 33,jarvis3:519b431095,3319,1.7293,0.1,0.1,115,115,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 08:29,mito,efde32a220333863,15354,jarvis3,-l 36,jarvis3:519b431095,3392,1.7674,0.3,0.3,195,195,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 08:30,ecoli,f984f7f2235ebda0,4638690,dnacm,zincir:TACG ir=1,dnacm.c:23a1089c86,1095994,1.8902,4.8,4.7,408,408,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 08:30,ecoli,f984f7f2235ebda0,4638690,xz,-9e,xz_(XZ_Utils)_5.4.5,1186180,2.0457,3.1,0.0,43,18,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 08:30,ecoli,f984f7f2235ebda0,4638690,jarvis3,-l 7,jarvis3:519b431095,1153169,1.9888,0.7,0.8,260,259,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 08:30,ecoli,f984f7f2235ebda0,4638690,jarvis3,-l 16,jarvis3:519b431095,1110113,1.9145,1.3,1.5,196,196,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 08:30,ecoli,f984f7f2235ebda0,4638690,jarvis3,-l 26,jarvis3:519b431095,1092730,1.8845,6.7,6.2,3515,3515,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 08:30,ecoli,f984f7f2235ebda0,4638690,jarvis3,-l 33,jarvis3:519b431095,1086042,1.8730,13.7,13.6,1274,1273,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 08:32,ecoli,f984f7f2235ebda0,4638690,jarvis3,-l 36,jarvis3:519b431095,1085264,1.8717,44.8,44.1,4887,4887,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 08:32,chr21_5M,cfd835c1109ba2ef,5000000,dnacm,zincir:TACG ir=1,dnacm.c:23a1089c86,862579,1.3801,4.9,5.1,408,408,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 08:32,chr21_5M,cfd835c1109ba2ef,5000000,xz,-9e,xz_(XZ_Utils)_5.4.5,957516,1.5320,3.5,0.0,46,18,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 08:32,chr21_5M,cfd835c1109ba2ef,5000000,jarvis3,-l 7,jarvis3:519b431095,859600,1.3754,0.8,0.7,259,258,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 08:32,chr21_5M,cfd835c1109ba2ef,5000000,jarvis3,-l 16,jarvis3:519b431095,824239,1.3188,1.3,1.4,196,196,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 08:32,chr21_5M,cfd835c1109ba2ef,5000000,jarvis3,-l 26,jarvis3:519b431095,792666,1.2683,6.5,6.3,2908,2908,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 08:33,chr21_5M,cfd835c1109ba2ef,5000000,jarvis3,-l 33,jarvis3:519b431095,760190,1.2163,20.5,20.7,1239,1239,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 08:35,chr21_5M,cfd835c1109ba2ef,5000000,jarvis3,-l 36,jarvis3:519b431095,758979,1.2144,52.9,52.5,4263,4263,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 08:35,chr20_8M,7d7165507282fb65,8000000,dnacm,zincir:TACG ir=1,dnacm.c:23a1089c86,1633236,1.6332,7.9,8.9,411,411,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 08:35,chr20_8M,7d7165507282fb65,8000000,xz,-9e,xz_(XZ_Utils)_5.4.5,1797004,1.7970,7.0,0.1,71,18,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 08:35,chr20_8M,7d7165507282fb65,8000000,jarvis3,-l 7,jarvis3:519b431095,1743895,1.7439,1.1,1.1,263,262,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 08:35,chr20_8M,7d7165507282fb65,8000000,jarvis3,-l 16,jarvis3:519b431095,1677446,1.6774,2.2,2.3,199,199,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 08:36,chr20_8M,7d7165507282fb65,8000000,jarvis3,-l 26,jarvis3:519b431095,1594679,1.5947,9.6,9.7,3356,3356,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 08:37,chr20_8M,7d7165507282fb65,8000000,jarvis3,-l 33,jarvis3:519b431095,1530476,1.5305,25.4,25.2,1272,1272,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 08:39,chr20_8M,7d7165507282fb65,8000000,jarvis3,-l 36,jarvis3:519b431095,1529466,1.5295,81.4,80.0,4728,4728,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 08:41,chr21,eeab359a0e89ecc0,38038571,dnacm,zincir:TACG ir=1,dnacm.c:23a1089c86,7861841,1.6534,40.3,41.8,440,440,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 08:42,chr21,eeab359a0e89ecc0,38038571,xz,-9e,xz_(XZ_Utils)_5.4.5,8443244,1.7757,57.5,0.4,329,38,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 08:42,chr21,eeab359a0e89ecc0,38038571,jarvis3,-l 7,jarvis3:519b431095,8160036,1.7162,6.1,,270,,doğrulanmadı,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 08:42,chr21,eeab359a0e89ecc0,38038571,jarvis3,-l 16,jarvis3:519b431095,7776574,1.6355,11.6,,206,,doğrulanmadı,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 08:42,chr21,eeab359a0e89ecc0,38038571,jarvis3,-l 26,jarvis3:519b431095,7425925,1.5618,38.3,,3960,,doğrulanmadı,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 08:45,chr21,eeab359a0e89ecc0,38038571,jarvis3,-l 33,jarvis3:519b431095,7228868,1.5203,146.7,,1294,,doğrulanmadı,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 08:52,chr21,eeab359a0e89ecc0,38038571,jarvis3,-l 36,jarvis3:519b431095,7208796,1.5161,397.1,,5338,,doğrulanmadı,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 10:37,chr21_1M_rnd,7afb2d8b8760509d,1000000,dnacm,zincir:TACG ir=1,dnacm.c:23a1089c86,226418,1.8113,1.1,1.1,404,404,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 10:37,chr21_1M_rnd,7afb2d8b8760509d,1000000,dnacm,cift:ATCG ir=1,dnacm.c:23a1089c86,226568,1.8125,1.0,1.0,404,404,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 10:37,chr21_1M_rnd,7afb2d8b8760509d,1000000,xz,-9e,xz_(XZ_Utils)_5.4.5,246084,1.9687,0.4,0.0,17,17,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 10:37,chr21_1M_rnd,7afb2d8b8760509d,1000000,jarvis3,-l 7,jarvis3:519b431095,236485,1.8919,0.2,0.2,227,227,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 10:37,chr21_1M_rnd,7afb2d8b8760509d,1000000,jarvis3,-l 16,jarvis3:519b431095,223203,1.7856,0.3,0.3,179,179,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 10:37,chr21_1M_rnd,7afb2d8b8760509d,1000000,jarvis3,-l 26,jarvis3:519b431095,219344,1.7548,2.1,2.0,1634,1634,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 10:37,chr21_1M_rnd,7afb2d8b8760509d,1000000,jarvis3,-l 33,jarvis3:519b431095,215907,1.7273,3.4,3.3,1010,1010,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 10:37,chr21_1M_rnd,7afb2d8b8760509d,1000000,jarvis3,-l 36,jarvis3:519b431095,216089,1.7287,11.7,12.0,2785,2785,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-07 11:05,mito,efde32a220333863,15354,dnacm2,cift:ATCG ir=1,dnacm2.c:771d85ca78,3235,1.6856,0.3,0.2,412,413,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-07 11:05,ecoli,f984f7f2235ebda0,4638690,dnacm2,cift:ATCG ir=1,dnacm2.c:771d85ca78,1093484,1.8858,10.9,10.7,441,441,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-07 11:05,chr21_1M_rnd,7afb2d8b8760509d,1000000,dnacm2,cift:ATCG ir=1,dnacm2.c:771d85ca78,221036,1.7683,2.1,2.1,424,424,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-07 11:05,chr21_5M,cfd835c1109ba2ef,5000000,dnacm2,cift:ATCG ir=1,dnacm2.c:771d85ca78,791657,1.2667,12.4,12.0,443,443,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-07 11:06,chr20_8M,7d7165507282fb65,8000000,dnacm2,cift:ATCG ir=1,dnacm2.c:771d85ca78,1582038,1.5820,21.1,21.3,457,457,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-07 11:10,chr21,eeab359a0e89ecc0,38038571,dnacm2,cift:ATCG ir=1,dnacm2.c:771d85ca78,7527440,1.5831,117.7,120.2,601,601,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-07 11:52,mito,efde32a220333863,15354,dnacm3,cift:ATCG ir=1,dnacm3.c:aa7d5f29c9,3216,1.6757,1.3,0.3,428,428,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-07 11:53,ecoli,f984f7f2235ebda0,4638690,dnacm3,cift:ATCG ir=1,dnacm3.c:aa7d5f29c9,1091835,1.8830,15.1,15.5,475,475,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-07 11:53,chr21_1M_rnd,7afb2d8b8760509d,1000000,dnacm3,cift:ATCG ir=1,dnacm3.c:aa7d5f29c9,220100,1.7608,2.9,2.9,444,444,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-07 11:53,chr21_5M,cfd835c1109ba2ef,5000000,dnacm3,cift:ATCG ir=1,dnacm3.c:aa7d5f29c9,785862,1.2574,17.8,19.1,478,478,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-07 11:54,chr20_8M,7d7165507282fb65,8000000,dnacm3,cift:ATCG ir=1,dnacm3.c:aa7d5f29c9,1573276,1.5733,30.6,31.8,504,504,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-07 12:01,chr21,eeab359a0e89ecc0,38038571,dnacm3,cift:ATCG ir=1,dnacm3.c:aa7d5f29c9,7475915,1.5723,194.8,180.5,762,762,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 06:46,mito,efde32a220333863,15354,visionc,varsayilan,visionc.c:be24e93e5d,3267,1.7022,0.3,0.3,724,723,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-09 06:46,mito,efde32a220333863,15354,visionc,H/K/T=24,visionc.c:be24e93e5d,3267,1.7022,0.7,0.6,1924,1923,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-09 06:47,ecoli,f984f7f2235ebda0,4638690,visionc,H/K/T=24,visionc.c:be24e93e5d,1083292,1.8683,31.2,31.7,1928,1929,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-09 06:47,ecoli,f984f7f2235ebda0,4638690,visionc,varsayilan,visionc.c:be24e93e5d,1083408,1.8685,30.8,31.5,728,729,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-09 06:48,chr21_5M,cfd835c1109ba2ef,5000000,visionc,H/K/T=24,visionc.c:be24e93e5d,755632,1.2090,44.0,42.8,1928,1929,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-09 06:48,chr21_5M,cfd835c1109ba2ef,5000000,visionc,varsayilan,visionc.c:be24e93e5d,755657,1.2091,44.4,42.8,728,729,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-09 06:51,chr20_8M,7d7165507282fb65,8000000,visionc,H/K/T=24,visionc.c:be24e93e5d,1528250,1.5283,74.7,75.5,1931,1932,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-09 06:51,chr20_8M,7d7165507282fb65,8000000,visionc,varsayilan,visionc.c:be24e93e5d,1528443,1.5284,73.9,74.7,731,732,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-09 06:51,chr21_1M_rnd,7afb2d8b8760509d,1000000,visionc,H/K/T=24,visionc.c:be24e93e5d,215424,1.7234,6.3,7.0,1924,1925,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-09 06:51,chr21_1M_rnd,7afb2d8b8760509d,1000000,visionc,varsayilan,visionc.c:be24e93e5d,215427,1.7234,6.2,6.3,725,725,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-09 06:58,chr21,eeab359a0e89ecc0,38038571,visionc,varsayilan,visionc.c:be24e93e5d,7230134,1.5206,411.8,316.9,760,761,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-09 07:02,chr21,eeab359a0e89ecc0,38038571,visionc,H/K/T=24,visionc.c:be24e93e5d,7227179,1.5200,309.7,320.3,1960,1961,OK,Intel(R) Xeon(R) Processor @ 2.30GHz x2 8GB
+2026-12-09 08:03,chr21_5M,cfd835c1109ba2ef,5000000,visionc,varsayilan,visionc.c:b6d0550aeb,755661,1.2091,46.5,41.9,728,729,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 08:04,ecoli,f984f7f2235ebda0,4638690,visionc,varsayilan,visionc.c:b6d0550aeb,1083410,1.8685,30.9,31.3,727,728,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 08:05,chr21_1M_rnd,7afb2d8b8760509d,1000000,visionc,varsayilan,visionc.c:b6d0550aeb,215426,1.7234,6.6,7.1,724,725,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 08:17,chr21,eeab359a0e89ecc0,38038571,visionc,varsayilan,visionc.c:b6d0550aeb,7230206,1.5206,446.2,450.6,759,760,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 08:19,chr20_8M,7d7165507282fb65,8000000,visionc,varsayilan,visionc.c:b6d0550aeb,1528444,1.5284,75.2,74.2,731,731,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 08:19,mito,efde32a220333863,15354,visionc,varsayilan,visionc.c:b6d0550aeb,3267,1.7022,0.3,0.3,723,723,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 10:20,chr21_5M,cfd835c1109ba2ef,5000000,visionc,varsayilan,visionc.c:7a8c1de4c7,755618,1.2090,44.9,42.3,728,729,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 10:21,ecoli,f984f7f2235ebda0,4638690,visionc,varsayilan,visionc.c:7a8c1de4c7,1083367,1.8684,34.1,34.5,727,728,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 10:22,chr21_1M_rnd,7afb2d8b8760509d,1000000,visionc,varsayilan,visionc.c:7a8c1de4c7,215379,1.7230,7.0,7.2,724,725,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 10:34,chr21,eeab359a0e89ecc0,38038571,visionc,varsayilan,visionc.c:7a8c1de4c7,7230163,1.5206,452.2,476.5,759,760,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 10:37,chr20_8M,7d7165507282fb65,8000000,visionc,varsayilan,visionc.c:7a8c1de4c7,1528401,1.5284,76.5,77.3,731,732,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 10:37,mito,efde32a220333863,15354,visionc,varsayilan,visionc.c:7a8c1de4c7,3217,1.6762,0.1,0.1,18,18,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 11:44,chr21_5M,cfd835c1109ba2ef,5000000,visionc,-1,visionc.c:86f012610f,863209,1.3811,3.2,3.4,409,410,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 11:44,chr21_5M,cfd835c1109ba2ef,5000000,visionc,-2,visionc.c:86f012610f,857540,1.3721,4.3,4.0,409,410,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 11:44,chr21_5M,cfd835c1109ba2ef,5000000,visionc,-3,visionc.c:86f012610f,778033,1.2449,8.8,7.5,729,730,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 11:44,chr21_5M,cfd835c1109ba2ef,5000000,visionc,-4,visionc.c:86f012610f,768385,1.2294,8.9,8.5,729,730,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 11:45,chr21_5M,cfd835c1109ba2ef,5000000,visionc,-5,visionc.c:86f012610f,761985,1.2192,11.7,11.5,729,730,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 11:45,chr21_5M,cfd835c1109ba2ef,5000000,visionc,-6,visionc.c:86f012610f,758263,1.2132,17.2,16.8,729,730,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 11:46,chr21_5M,cfd835c1109ba2ef,5000000,visionc,-7,visionc.c:86f012610f,756797,1.2109,24.2,23.4,729,730,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 11:47,chr21_5M,cfd835c1109ba2ef,5000000,visionc,varsayilan,visionc.c:86f012610f,755618,1.2090,28.8,28.3,729,730,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 11:49,chr21_5M,cfd835c1109ba2ef,5000000,visionc,-9,visionc.c:86f012610f,755430,1.2087,43.9,39.2,3721,3722,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 11:49,chr21_5M,cfd835c1109ba2ef,5000000,jarvis3,-l 7,jarvis3:519b431095,859600,1.3754,1.1,1.2,259,258,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 11:49,chr21_5M,cfd835c1109ba2ef,5000000,jarvis3,-l 16,jarvis3:519b431095,824239,1.3188,1.9,2.1,196,195,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 11:49,chr21_5M,cfd835c1109ba2ef,5000000,jarvis3,-l 26,jarvis3:519b431095,792666,1.2683,11.1,9.6,2908,2908,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 11:50,chr21_5M,cfd835c1109ba2ef,5000000,jarvis3,-l 33,jarvis3:519b431095,760190,1.2163,31.9,31.1,1239,1239,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 11:53,chr21_5M,cfd835c1109ba2ef,5000000,jarvis3,-l 36,jarvis3:519b431095,758979,1.2144,73.4,84.1,4263,4263,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 11:53,chr21_5M,cfd835c1109ba2ef,5000000,geco3,-l 1,geco3:6d5c4f45ee,895445,1.4327,5.6,6.1,131,130,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 11:53,chr21_5M,cfd835c1109ba2ef,5000000,geco3,-l 5,geco3:6d5c4f45ee,837210,1.3395,7.9,6.9,511,510,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 11:54,chr21_5M,cfd835c1109ba2ef,5000000,geco3,-l 8,geco3:6d5c4f45ee,801613,1.2826,14.8,16.7,1823,1823,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 11:54,chr21_5M,cfd835c1109ba2ef,5000000,geco3,-l 12,geco3:6d5c4f45ee,805107,1.2882,22.0,19.3,3905,3905,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 11:55,chr21_5M,cfd835c1109ba2ef,5000000,naf,--level 1,naf:2c8684c17d,1080440,1.7287,0.0,0.0,18,18,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 11:55,chr21_5M,cfd835c1109ba2ef,5000000,naf,--level 22,naf:2c8684c17d,1002380,1.6038,7.0,0.0,3250,26,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 11:55,chr21_5M,cfd835c1109ba2ef,5000000,zstd,-19 --long=27,Zstandard_CLI_(64-bit)_v1.5.5,954575,1.5273,4.7,0.0,98,26,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 11:55,chr21_5M,cfd835c1109ba2ef,5000000,xz,-9e,xz_(XZ_Utils)_5.4.5,957516,1.5320,5.0,0.1,46,26,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 11:55,chr21_5M,cfd835c1109ba2ef,5000000,bzip2,-9,a_block-sorting_file_compressor.__Version_1.0.8,1220925,1.9535,0.4,0.3,26,26,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 12:03,chr21_5M,cfd835c1109ba2ef,5000000,visionc,-1,visionc.c:a2f9fc40a7,802953,1.2847,3.3,3.3,117,118,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 12:03,chr21_5M,cfd835c1109ba2ef,5000000,visionc,-2,visionc.c:a2f9fc40a7,784399,1.2550,3.6,3.9,117,118,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 12:03,chr21_5M,cfd835c1109ba2ef,5000000,visionc,-3,visionc.c:a2f9fc40a7,772901,1.2366,5.1,5.8,125,126,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 12:03,chr21_5M,cfd835c1109ba2ef,5000000,visionc,-4,visionc.c:a2f9fc40a7,767298,1.2277,7.8,8.2,425,426,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 12:04,chr21_5M,cfd835c1109ba2ef,5000000,visionc,-5,visionc.c:a2f9fc40a7,761405,1.2182,10.5,9.6,537,538,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 12:04,chr21_5M,cfd835c1109ba2ef,5000000,visionc,-6,visionc.c:a2f9fc40a7,757721,1.2124,16.0,15.1,601,602,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 12:05,chr21_5M,cfd835c1109ba2ef,5000000,visionc,-7,visionc.c:a2f9fc40a7,756797,1.2109,22.2,23.9,729,730,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 12:06,chr21_5M,cfd835c1109ba2ef,5000000,visionc,varsayilan,visionc.c:a2f9fc40a7,755618,1.2090,30.3,31.2,729,730,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 12:07,chr21_5M,cfd835c1109ba2ef,5000000,visionc,-9,visionc.c:a2f9fc40a7,755428,1.2087,44.0,41.9,2185,2186,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 12:08,chr21,eeab359a0e89ecc0,38038571,visionc,-1,visionc.c:a2f9fc40a7,7779946,1.6362,24.4,27.2,157,157,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 12:10,chr21,eeab359a0e89ecc0,38038571,visionc,-3,visionc.c:a2f9fc40a7,7465471,1.5701,48.1,51.9,165,166,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 12:14,chr21,eeab359a0e89ecc0,38038571,visionc,-5,visionc.c:a2f9fc40a7,7289644,1.5331,113.4,112.8,576,577,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 12:23,chr21,eeab359a0e89ecc0,38038571,visionc,-7,visionc.c:a2f9fc40a7,7241138,1.5229,279.3,280.5,768,769,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 12:34,chr21,eeab359a0e89ecc0,38038571,visionc,varsayilan,visionc.c:a2f9fc40a7,7230163,1.5206,323.4,333.2,768,769,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 12:52,chr21,eeab359a0e89ecc0,38038571,visionc,-9,visionc.c:a2f9fc40a7,7222568,1.5190,549.4,532.0,2224,2225,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 12:52,chr21,eeab359a0e89ecc0,38038571,naf,--level 22,naf:2c8684c17d,8442029,1.7755,35.1,0.1,3267,21,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 12:53,chr21,eeab359a0e89ecc0,38038571,zstd,-19 --long=27,Zstandard_CLI_(64-bit)_v1.5.5,8440791,1.7752,58.1,0.1,137,89,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 12:54,chr21,eeab359a0e89ecc0,38038571,bzip2,-9,a_block-sorting_file_compressor.__Version_1.0.8,9790211,2.0590,3.3,2.5,89,89,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 12:54,chr21,eeab359a0e89ecc0,38038571,jarvis3,-l 16,jarvis3:519b431095,7776574,1.6355,14.8,,206,,doğrulanmadı,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 12:55,chr21,eeab359a0e89ecc0,38038571,jarvis3,-l 26,jarvis3:519b431095,7425925,1.5618,64.5,,3959,,doğrulanmadı,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 12:58,chr21,eeab359a0e89ecc0,38038571,jarvis3,-l 33,jarvis3:519b431095,7228868,1.5203,207.7,,1294,,doğrulanmadı,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 13:08,chr21,eeab359a0e89ecc0,38038571,jarvis3,-l 36,jarvis3:519b431095,7208796,1.5161,565.0,,5338,,doğrulanmadı,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 13:09,chr21,eeab359a0e89ecc0,38038571,geco3,-l 8,geco3:6d5c4f45ee,7515296,1.5806,97.5,,1827,,doğrulanmadı,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-09 13:11,chr21,eeab359a0e89ecc0,38038571,xz,-9e,xz_(XZ_Utils)_5.4.5,8443244,1.7757,71.6,0.5,329,38,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-10 02:27,chr21,eeab359a0e89ecc0,38038571,visionc,-8,visionc.c:73797af823,7200407,1.5143,301.3,312.7,776,777,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-10 02:43,chr21,eeab359a0e89ecc0,38038571,visionc,-9,visionc.c:73797af823,7193738,1.5129,488.1,480.3,2232,2233,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-10 02:43,chr21,eeab359a0e89ecc0,38038571,visionc,-1,visionc.c:73797af823,7748216,1.6295,19.0,19.9,158,159,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-10 02:45,chr21,eeab359a0e89ecc0,38038571,visionc,-3,visionc.c:73797af823,7421875,1.5609,40.6,41.2,173,174,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-10 02:48,chr21,eeab359a0e89ecc0,38038571,visionc,-5,visionc.c:73797af823,7251908,1.5252,92.6,95.5,584,585,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-10 02:48,chr21_5M,cfd835c1109ba2ef,5000000,visionc,-1,visionc.c:73797af823,799707,1.2795,2.5,2.5,119,120,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-10 02:48,chr21_5M,cfd835c1109ba2ef,5000000,visionc,-2,visionc.c:73797af823,779262,1.2468,3.4,3.4,125,126,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-10 02:48,chr21_5M,cfd835c1109ba2ef,5000000,visionc,-3,visionc.c:73797af823,769219,1.2308,4.9,5.0,133,134,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-10 02:49,chr21_5M,cfd835c1109ba2ef,5000000,visionc,-4,visionc.c:73797af823,764147,1.2226,7.4,7.7,433,434,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-10 02:49,chr21_5M,cfd835c1109ba2ef,5000000,visionc,-5,visionc.c:73797af823,758818,1.2141,10.2,10.4,545,546,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-10 02:49,chr21_5M,cfd835c1109ba2ef,5000000,visionc,-6,visionc.c:73797af823,755376,1.2086,15.1,15.4,609,610,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-10 02:50,chr21_5M,cfd835c1109ba2ef,5000000,visionc,-7,visionc.c:73797af823,754598,1.2074,22.2,22.3,737,738,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-10 02:51,chr21_5M,cfd835c1109ba2ef,5000000,visionc,-8,visionc.c:73797af823,753541,1.2057,28.1,28.1,737,738,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-10 02:52,chr21_5M,cfd835c1109ba2ef,5000000,visionc,-9,visionc.c:73797af823,753470,1.2056,37.2,37.3,2193,2194,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-10 02:54,chr20_8M,7d7165507282fb65,8000000,visionc,-8,visionc.c:73797af823,1522632,1.5226,48.5,48.5,741,742,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-10 02:55,ecoli,f984f7f2235ebda0,4638690,visionc,-8,visionc.c:73797af823,1080764,1.8639,20.6,21.0,737,737,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-10 02:55,mito,efde32a220333863,15354,visionc,-8,visionc.c:73797af823,3216,1.6757,0.1,0.1,23,23,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-10 03:48,chr21,eeab359a0e89ecc0,38038571,jarvis3,-l 33,jarvis3:519b431095,7228868,1.5203,167.8,,1294,,doğrulanmadı,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-10 03:56,chr21,eeab359a0e89ecc0,38038571,jarvis3,-l 36,jarvis3:519b431095,7208796,1.5161,465.5,,5338,,doğrulanmadı,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-10 03:56,chr21,eeab359a0e89ecc0,38038571,jarvis3,-l 16,jarvis3:519b431095,7776574,1.6355,10.6,,206,,doğrulanmadı,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-10 03:57,chr21,eeab359a0e89ecc0,38038571,jarvis3,-l 26,jarvis3:519b431095,7425925,1.5618,47.0,,3960,,doğrulanmadı,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-10 04:02,chr21,eeab359a0e89ecc0,38038571,visionc,-6,visionc.c:73797af823,7216244,1.5177,144.8,147.3,648,649,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB
+2026-12-10 04:10,chr21,eeab359a0e89ecc0,38038571,visionc,-7,visionc.c:73797af823,7203278,1.5149,238.8,242.0,776,777,OK,Intel(R) Xeon(R) Processor @ 2.10GHz x2 8GB

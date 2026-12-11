@@ -1,0 +1,12 @@
+# Dis test: fare chr19 (nf-core test-datasets, mus_musculus/genome/chr19.fa.gz), 2026-12-11. Gelistirmede hic kullanilmadi; bir kez olculdu.
+# Girdi: mm_chr19.seq = yalniz buyuk harf ACGT (N bloklari cikarilmis), 58.220.004 baz, sha256 dabee770db71f957... (veri/MANIFEST.md)
+# VisionC 0.10.1 (gcc -O3 -march=native); JARVIS3 v3.8 @ 519b431 (kod/jarvis3_kur.sh), JARVIS3 yalniz sikistirma olculdu.
+# Makine: 2 cekirdek Xeon, ~6,4 GB bellek sinir. VisionC kosulari yaninda baska bir kosu varken olculdu (sureler yaklasik);
+# JARVIS3 -l 36 tek basina kosturuldu (yaninda kosu varken bellek sinirina takiliyordu; iki deneme olduruldu).
+# Her satir: olcum, cikti bayti, sure ve tepe bellek (getrusage), geri acma dogrulamasi (cmp).
+VisionC -1 mm_chr19.seq: bayt=12331686 sikistirma[cikis=0 sure_s=67.0 tepe_kb=186836] acma[cikis=0 sure_s=69.7 tepe_kb=187800] cmp=OK
+VisionC -7 mm_chr19.seq: bayt=11734030 sikistirma[cikis=0 sure_s=508.0 tepe_kb=819688] acma[cikis=0 sure_s=453.8 tepe_kb=820764] cmp=OK
+VisionC -9 mm_chr19.seq: bayt=11719722 sikistirma[cikis=0 sure_s=863.1 tepe_kb=2310576] acma[cikis=0 sure_s=854.5 tepe_kb=2311712] cmp=OK
+VisionC -7 chr19.fa (62.648.412 bayt FASTA): bayt=11955739 sikistirma[cikis=0 sure_s=451.9 tepe_kb=825600] acma[cikis=0 sure_s=450.1 tepe_kb=823116] cmp=OK
+JARVIS3 -l 16 mm_chr19.seq: bayt=12530076 sikistirma[cikis=0 sure_s=39.8 tepe_kb=215992]
+JARVIS3 -l 36 mm_chr19.seq: bayt=11745341 sikistirma[cikis=0 sure_s=749.0 tepe_kb=5547680]

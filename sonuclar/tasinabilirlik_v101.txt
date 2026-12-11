@@ -1,0 +1,43 @@
+# VisionC v0.10.1 tasinabilirlik matrisi — 2026-12-11
+# kaynak: kod/visionc.c sha256 a1bf22c391e2e657; arsiv: kod/visionc_v09.c 73797af8233a79c9, kod/visionc_v08.c a2f9fc40a764ee89
+# komut: python3 kod/test/girdi_uret.py /tmp/g veri && kod/test/tasinabilirlik.sh kod/visionc.c /tmp/g
+# 60 dosya = 12 girdi x 2 ayar (varsayilan = -7, eski_model = -E -8; ikisi de -H/-K/-T 18) + 12 ayar kumesi x 3 girdi (t5, t6, t8):
+#   otomatik tablo, kucuk model, tekrarsiz, zincir agac ir=0, indelsiz/k2siz, seviye -1/-5/-8/-9, butce (-M 1.2G), rejim_ozel, rejim_alt
+# eski surum uyumu: -E -8 ciktisi = v0.8 varsayilan ciktisi (12 girdi); -8 ciktisi = v0.9 varsayilan ciktisi (3 girdi); eski acicilar bu dosyalari aciyor
+# saglamlik: kod/test/bulanik.py (tohum 7) UBSan+ASan derlemesiyle; sikistirma secenekleri rastgele (seviye, -E, -M, v0.9 alanlari)
+# gcc: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+# clang: Ubuntu clang version 18.1.3 (1ubuntu1)
+# aarch64-linux-gnu-gcc: aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+# s390x-linux-gnu-gcc: s390x-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+# i686-linux-gnu-gcc: i686-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+# arm-linux-gnueabihf-gcc: arm-linux-gnueabihf-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+# qemu: qemu-aarch64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
+
+
+varyant                      sikistirma=referans    referansi acma        
+gcc_O0                       60 esit, 0 farkli      60 dogru, 0 yanlis    
+gcc_O2                       60 esit, 0 farkli      60 dogru, 0 yanlis    
+gcc_O3_native                60 esit, 0 farkli      60 dogru, 0 yanlis    
+gcc_Os                       60 esit, 0 farkli      60 dogru, 0 yanlis    
+gcc_O3_native_fastmath       60 esit, 0 farkli      60 dogru, 0 yanlis    
+clang_O2                     60 esit, 0 farkli      60 dogru, 0 yanlis    
+clang_O3_native_fastmath     60 esit, 0 farkli      60 dogru, 0 yanlis    
+gcc_ubsan_asan               60 esit, 0 farkli      60 dogru, 0 yanlis    
+arm64                        60 esit, 0 farkli      60 dogru, 0 yanlis    
+s390x_buyuk_endian           60 esit, 0 farkli      60 dogru, 0 yanlis    
+i686_32bit                   60 esit, 0 farkli      60 dogru, 0 yanlis    
+armhf_32bit                  60 esit, 0 farkli      60 dogru, 0 yanlis    
+
+Eski surum uyumu (-E ciktisi = visionc_v08.c ciktisi):
+  v0.8 ile ayni: 12, farkli: 0; v0.8'in actigi -E dosyasi: 12
+Eski surum uyumu (-8 ciktisi = visionc_v09.c varsayilan ciktisi):
+  v0.9 ile ayni: 3, farkli: 0; v0.9'un actigi -8 dosyasi: 3
+
+Saglamlik (gcc_ubsan_asan):
+bulanik: 300 gidis-donus, 600 bozuk dosya; hata 0
+
+SONUC: HEPSI TAMAM (12 varyant)
+
+# Yayın notu (2026-12-11): kod/visionc.c'de yalnız bir yorum satırı değişti (yeni sha256 71d3bb21fb3a5d90...;
+# arşivler v08 71a41e3f710569d7..., v09 aa978124057e5164...). gcc -O2, gcc -O3 -march=native ve clang -O2 ile derlenen
+# ikililer eskisiyle bayt bayt aynı; bu matrisin sonucu yeni kaynak için de geçerli.
