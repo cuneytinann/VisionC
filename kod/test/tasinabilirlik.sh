@@ -25,7 +25,7 @@ VARYANT=(
 "i686_32bit|i686-linux-gnu-gcc|-O2 -static|qemu-i386"
 "armhf_32bit|arm-linux-gnueabihf-gcc|-O2 -static|qemu-arm"
 )
-# ayar kümeleri: farklı kod yolları ve hız seviyeleri. "varsayilan" ve "eski_model" bütün girdilerde, diğerleri yalnız t5, t6, t8'de.
+# ayar kümeleri: farklı kod yolları ve hız seviyeleri. "varsayilan", "eski_model" ve "seviye0" bütün girdilerde, diğerleri yalnız t5, t6, t8'de.
 # Küçük tablolar (-H/-K/-T 18) qemu altında hız için; "otomatik_tablo" dizi boyuna göre seçimi dener.
 KUCUK="-H 18 -K 18 -T 18 DNACM_R1B=18"
 AYAR=(
@@ -35,7 +35,8 @@ AYAR=(
 "tekrarsiz|$KUCUK DNACM_RM=0"
 "zincir_agac_ir0|$KUCUK -a zincir:TACG -i 0"
 "indelsiz_k2siz|$KUCUK DNACM_INDEL=0 DNACM_REPL=0 DNACM_K2=0 DNACM_PA=3 DNACM_PB=1 DNACM_RMAX=200"
-"seviye1|-1"
+"seviye3|-3"
+"seviye0|-0"
 "seviye5|-5"
 "seviye9|-9"
 "seviye8|$KUCUK -8"
@@ -58,7 +59,7 @@ sikistir_hepsi() {   # $1 = varyant satırı
     IFS='|' read -r an ae <<< "$a"
     for f in "$GD"/*; do
       b=$(basename "$f")
-      [ "$an" != varsayilan ] && [ "$an" != eski_model ] && [[ "$b" != t5* && "$b" != t6* && "$b" != t8* ]] && continue
+      [ "$an" != varsayilan ] && [ "$an" != eski_model ] && [ "$an" != seviye0 ] && [[ "$b" != t5* && "$b" != t6* && "$b" != t8* ]] && continue
       mkdir -p "$W/out/$ad/$an"
       envs=(); args=()
       for t in $ae; do if [[ $t == DNACM_* ]]; then envs+=("$t"); else args+=("$t"); fi; done

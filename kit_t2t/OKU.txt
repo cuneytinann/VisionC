@@ -1,4 +1,4 @@
-VisionC T2T kiti (kit sürümü 2: VisionC 0.10.1)
+VisionC T2T kiti (kit sürümü 3: VisionC 0.11)
 JARVIS3'ün T2T sonucunu (Run56: 1,384 bit/baz) kendi bilgisayarında tekrar üretir ve VisionC'yi
 JARVIS3'ün ölçülen tepe belleğiyle aynı bütçede çalıştırır. Bütçe gerçek bellek kullanımını kapsar:
 dizi, paketli kopyası ve bütün tablolar (VisionC planı yazdırır; gerçek tepe bellek planın altında kalır).

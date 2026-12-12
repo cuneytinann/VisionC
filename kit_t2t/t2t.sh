@@ -9,13 +9,13 @@
 #        VC_BUTCE=bayt (VisionC bütçesi; varsayılan JARVIS3'ün ölçülen tepe belleği, yoksa 13,7e9),
 #        VC_SEVIYE="7" (sırayla koşulacak VisionC seviyeleri; 7 varsayılan seviye; "7 9" ile en yüksek oran da)
 set -euo pipefail
-KITSURUM=2   # 1: VisionC 0.4 (Aralık 7); 2: VisionC 0.10.1 + seviyeler
+KITSURUM=3   # 1: VisionC 0.4 (Aralık 7); 2: VisionC 0.10.1 + seviyeler; 3: VisionC 0.11 (seviye 0, yeni numaralar)
 KIT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 W="${VC_IS:-$HOME/visionc_t2t}"
 SONUC="$KIT/sonuc"
 mkdir -p "$W/bin" "$SONUC"
 SEVIYELER="${VC_SEVIYE:-7}"
-for s in $SEVIYELER; do case "$s" in [1-9]) ;; *) echo "VC_SEVIYE yalniz 1-9 rakamlari icermeli: $SEVIYELER"; exit 1 ;; esac; done
+for s in $SEVIYELER; do case "$s" in [03-9]) ;; *) echo "VC_SEVIYE yalniz 0 ve 3-9 olabilir (1 ve 2 henuz yok): $SEVIYELER"; exit 1 ;; esac; done
 J="$W/bin/JARVIS3_2024"
 V="$W/bin/visionc"
 JCOMMIT=077f7aa339142d956d8ddd71a6ff90ddf11b3d66   # cobilab/jarvis3, 2024-05-10: Run56 yayımlandığı tarihteki sürüm

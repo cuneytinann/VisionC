@@ -1,0 +1,32 @@
+# VisionC 0.11 tasinabilirlik matrisi — 2026-12-12
+# kaynak: kod/visionc.c sha256 f485626b39498ab6; arsiv: kod/visionc_v09.c aa978124057e5164, kod/visionc_v08.c 71a41e3f710569d7
+# komut: python3 kod/test/girdi_uret.py /tmp/g veri && kod/test/tasinabilirlik.sh kod/visionc.c /tmp/g
+# 72 dosya = 12 girdi x 3 ayar (varsayilan = -7, eski_model = -E -8, seviye0 = -0) + 12 ayar kumesi x 3 girdi (t5, t6, t8):
+#   otomatik tablo, kucuk model, tekrarsiz, zincir agac ir=0, indelsiz/k2siz, seviye -3/-5/-8/-9, butce (-M 1.2G), rejim_ozel, rejim_alt
+# eski surum uyumu: -E -8 ciktisi = v0.8 varsayilan ciktisi (12 girdi); -8 ciktisi = v0.9 varsayilan ciktisi (3 girdi); eski acicilar bu dosyalari aciyor
+# araclar: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; Ubuntu clang version 18.1.3 (1ubuntu1); capraz derleyiciler + qemu-user (arm64, s390x, i686, armhf)
+
+
+varyant                      sikistirma=referans    referansi acma        
+gcc_O0                       72 esit, 0 farkli      72 dogru, 0 yanlis    
+gcc_O2                       72 esit, 0 farkli      72 dogru, 0 yanlis    
+gcc_O3_native                72 esit, 0 farkli      72 dogru, 0 yanlis    
+gcc_Os                       72 esit, 0 farkli      72 dogru, 0 yanlis    
+gcc_O3_native_fastmath       72 esit, 0 farkli      72 dogru, 0 yanlis    
+clang_O2                     72 esit, 0 farkli      72 dogru, 0 yanlis    
+clang_O3_native_fastmath     72 esit, 0 farkli      72 dogru, 0 yanlis    
+gcc_ubsan_asan               72 esit, 0 farkli      72 dogru, 0 yanlis    
+arm64                        72 esit, 0 farkli      72 dogru, 0 yanlis    
+s390x_buyuk_endian           72 esit, 0 farkli      72 dogru, 0 yanlis    
+i686_32bit                   72 esit, 0 farkli      72 dogru, 0 yanlis    
+armhf_32bit                  72 esit, 0 farkli      72 dogru, 0 yanlis    
+
+Eski surum uyumu (-E ciktisi = visionc_v08.c ciktisi):
+  v0.8 ile ayni: 12, farkli: 0; v0.8'in actigi -E dosyasi: 12
+Eski surum uyumu (-8 ciktisi = visionc_v09.c varsayilan ciktisi):
+  v0.9 ile ayni: 3, farkli: 0; v0.9'un actigi -8 dosyasi: 3
+
+Saglamlik (gcc_ubsan_asan):
+bulanik: 300 gidis-donus, 600 bozuk dosya; hata 0
+
+SONUC: HEPSI TAMAM (12 varyant)

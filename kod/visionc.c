@@ -39,7 +39,7 @@
 #include <sys/mman.h>
 #endif
 
-#define SURUM "0.10.1"
+#define SURUM "0.11"
 
 /* -DZAMAN ile derlenirse bölüm bölüm işlemci döngüsü ölçümü (yalnız x86; normal derlemede kod üretmez) */
 #ifdef ZAMAN
@@ -1275,9 +1275,11 @@ static int geri_kur(const Ayr *a, const uint8_t *seq, Yazici *y) {   /* 0: akı�
  * "VSC7" | u8 alt sürüm | u8 kip (0: FASTA/DNA, 1: ham, 2: sakla) | vu dosya boyu | u64 dosyanın FNV-1a 64 özeti
  * alt sürüm: dosyayı açmak için gereken en düşük biçim sürümü. 0: v0.6-v0.8 de açar (kip 1, kip 2, boş dizi ya da v0.8 modeli);
  *            1: v0.9 modeli (YER/OZ alanları) kullanılmış. 2: v0.10'un varsayılanı (-7: v0.9 varsayılanı, düzeltici ağ kapalı)
- *            b2 = 1 ile yazılmış. Açıcı 0, 1 ve 2'yi kabul eder.
+ *            b2 = 1 ile yazılmış. 3: 2 bit DNA akışı (seviye 0, bayrak b3). Açıcı 0..3'ü kabul eder.
  * kip 1: ardından dosyanın tamamı metin modeliyle, dosya sonuna kadar. kip 2: dosyanın kendisi (sıkışmayan veri).
- * kip 0: u8 bayrak (b0 son satır sonu var, b1 temel satır sonu CRLF, b2 model ayarları varsayılan) | vu baz sayısı n
+ * kip 0: u8 bayrak (b0 son satır sonu var, b1 temel satır sonu CRLF, b2 model ayarları varsayılan, b3 2 bit DNA akışı) | vu baz sayısı n
+ *        b3 = 1 (seviye 0): model alanları yok; 4 akış ham saklanır (sıkışık boy = ham boy); DNA akışı ceil(n/4) bayt,
+ *        her baytta 4 baz, ilk baz en üst iki bitte (A=0 C=1 G=2 T=3), son bayttaki boş bitler 0.
  *        n > 0 ise: u8 HBH K2B MTB R1B; varsayılan değilse: ağaç türü, ağaç sırası, ir, model bayrakları (rm sse indel nn repl),
  *                   K2 K2S MX NLIM NH RK S11 PA4 PB4 (u8), vu RMAX, 8 x zz RG RBETA RLIM IND_T LWINIT LR LR2 NLR
  *                   alt sürüm 1 ise ardından: u8 YER, vu OZ, 5 x u8 YR, u8 HAR HAR2 GCR, 9 x vu HAE[3] HAE2[3] GCE[3]
@@ -1341,10 +1343,15 @@ static void ortam_q(const char *k, int32_t *v, double olcek) {
 }
 static int IR_ELLE = 0, ESKI = 0;                 /* ESKI: -E, v0.8 modeli */
 static int R1B_ELLE = 0, SEVIYE = 7, TAVAN = 22, R1TAVAN = 22, IR_SEV = -1;
+static int IKIBIT = 0;                                    /* seviye 0: desen aramadan 2 bit paketleme */
+/* Yelpaze (v0.11): 0 = 2 bit; 1 ve 2 henüz yok (yeni yöntemler); 3..9 = v0.10'un -1, -3, -5, -6, -7, -8, -9 ayarları. */
+static const int SEV_ESKI[10] = {0, 0, 0, 1, 3, 5, 6, 7, 8, 9};
 /* hız seviyeleri: yalnız model ayarlarını seçer (dosya biçimi aynı; ayarlar başlığa yazılır). 8 = varsayılan model.
  * chr21_5M'de (2,1 GHz Xeon) ölçülmüş noktalar. */
-static void seviye_uygula(int sv, int *rm) {
+static void seviye_uygula(int yeni_sv, int *rm) {
     (void)rm;
+    if (yeni_sv == 0) { IKIBIT = 1; return; }
+    const int sv = SEV_ESKI[yeni_sv];                     /* aşağıdaki numaralar v0.10'unkiler */
     if (sv <= 7) NN = 0;                                  /* düzeltici ağ yalnız 8 ve 9'da (v0.9: katkısı ortalamada ~0, süresi +%25) */
     if (sv <= 3) { K2 = 0; MX = 1; USE_SSE = 0; IR_SEV = 0; TAVAN = 20; R1TAVAN = 20; }   /* hafif: ~120 MB */
     if (ESKI) yeni_ayar(0);
@@ -1387,11 +1394,12 @@ static void ortam_oku(int *rm) {
 static void kullanim(void) {
     fprintf(stderr,
         "VisionC " SURUM " - DNA kayipsiz sikistirici\n"
-        "  sikistir: visionc c [-1..-9] [-E] [-M butce] [-H n -K n -T n] [-S n] [-a cift:ATCG] [-i 0|1] [-q] girdi cikti.vc\n"
+        "  sikistir: visionc c [-0..-9] [-E] [-M butce] [-H n -K n -T n] [-S n] [-a cift:ATCG] [-i 0|1] [-q] girdi cikti.vc\n"
         "  ac      : visionc d [-q] cikti.vc geri\n"
         "  girdi: FASTA (cok kayitli, kucuk harf, N/IUPAC, CRLF dahil) ya da duz dizi; her bayt aynen geri gelir.\n"
         "         DNA olmayan dosyalar (protein vb.) genel metin modeliyle sikistirilir.\n"
-        "  -1..-9  hiz/oran seviyesi (varsayilan -7): -1 en hizli (~12 kat) ve ~120-160 MB, -3 ~6 kat hizli (oran ~%%3 kotu),\n"
+        "  -0..-9  hiz/oran seviyesi (varsayilan -7): -0 desen aramadan 2 bit/baz (disk hizinda; N, maske, basliklar korunur),\n"
+        "          -1 ve -2 henuz yok, -3 desen arayan en hizli (~12 kat hizli, ~120-160 MB), -4 ~6 kat hizli (oran ~%%3 kotu),\n"
         "          -5 ~2,5 kat hizli (oran ~%%0,7 kotu), -8 sinir agi acik (~%%25 yavas), -9 en yuksek oran (yavas, buyuk dosyada ~2,3 GB)\n"
         "  -M  bellek butcesi (or. 13.7G, 14000M, bayt); tablo boyutlari buna gore secilir\n"
         "  -H/-K/-T  karma baglam / k=20 dizin / eslesme tablosu bit sayisi (varsayilan: dizi boyuna gore, en cok 22)\n"
@@ -1437,12 +1445,34 @@ static int sikistir(const char *gir, const char *cik, const char *agac, int ir, 
         free(seq); seq = NULL; n = 0;
         fwrite(h.b, 1, h.n, fo);
         rewind(f);
-        Metin *m = metin_yeni(boy);
-        OB = NULL; kod_bas();
-        enum { BL = 1 << 20 }; unsigned char *buf = (unsigned char *)malloc(BL); size_t r;
-        if (!buf) { fprintf(stderr, "bellek yok\n"); return 1; }
-        while ((r = fread(buf, 1, BL, f)) > 0) for (size_t j = 0; j < r; j++) metin_kodla(m, buf[j]);
-        free(buf); kod_bitir(); metin_sil(m);
+        if (!IKIBIT) {                             /* seviye 0: metin modeli yok, aşağıda olduğu gibi saklanır */
+            Metin *m = metin_yeni(boy);
+            OB = NULL; kod_bas();
+            enum { BL = 1 << 20 }; unsigned char *buf = (unsigned char *)malloc(BL); size_t r;
+            if (!buf) { fprintf(stderr, "bellek yok\n"); return 1; }
+            while ((r = fread(buf, 1, BL, f)) > 0) for (size_t j = 0; j < r; j++) metin_kodla(m, buf[j]);
+            free(buf); kod_bitir(); metin_sil(m);
+        }
+    } else if (IKIBIT) {                           /* seviye 0: 2 bit DNA, akışlar ham */
+        h.b[4] = 3;                                /* alt sürüm 3: v0.11 ve sonrası açar */
+        tb_bayt(&h, a.son_nl | a.cr0 << 1 | 8); tb_vu(&h, n);
+        for (int k = 0; k < AKN; k++) { tb_vu(&h, a.ak[k].n); if (a.ak[k].n) tb_vu(&h, a.ak[k].n); }
+        fwrite(h.b, 1, h.n, fo);
+        for (int k = 0; k < AKN; k++) { if (a.ak[k].n) fwrite(a.ak[k].b, 1, a.ak[k].n, fo); tb_bosalt(&a.ak[k]); }
+        enum { PB = 1 << 20 }; uint8_t *pb = (uint8_t *)malloc(PB);
+        if (!pb) { fprintf(stderr, "bellek yok\n"); return 1; }
+        for (uint64_t i = 0; i < n;) {             /* 4 baz -> 1 bayt, ilk baz en üst bitlerde */
+            size_t m = 0;
+            for (; m < PB && i + 4 <= n; m++, i += 4)
+                pb[m] = (uint8_t)(seq[i] << 6 | seq[i + 1] << 4 | seq[i + 2] << 2 | seq[i + 3]);
+            if (m < PB && i < n) {                 /* son, eksik bayt: boş bitler 0 */
+                uint8_t x = 0; int j = 0;
+                for (; i < n; i++, j++) x |= (uint8_t)(seq[i] << (6 - 2 * j));
+                pb[m++] = x;
+            }
+            fwrite(pb, 1, m, fo);
+        }
+        free(pb);
     } else {
         if (!elle && !B) {                         /* tablo boyları dizi boyuna göre (küçük dosyada az bellek) */
             int lg = 0; while (lg < 40 && ((uint64_t)1 << lg) < n) lg++;
@@ -1508,7 +1538,7 @@ static int sikistir(const char *gir, const char *cik, const char *agac, int ir, 
     if (fflush(fo) || ferror(fo)) { fprintf(stderr, "yazma hatasi\n"); return 1; }
     int64_t szl = (int64_t)ftello(fo);
     if (fclose(fo) || szl < 0) { fprintf(stderr, "yazma hatasi\n"); return 1; }
-    if (kip == 1 && (uint64_t)szl > h.n + boy) {   /* sıkışmadı: olduğu gibi sakla (kip 2) */
+    if (kip == 1 && (IKIBIT || (uint64_t)szl > h.n + boy)) {   /* sıkışmadı (ya da seviye 0): olduğu gibi sakla (kip 2) */
         kip = 2; h.b[5] = 2;
         fo = fopen(cik, "wb"); if (!fo) { fprintf(stderr, "yazilamadi: %s\n", cik); return 1; }
         fwrite(h.b, 1, h.n, fo); rewind(f);
@@ -1525,7 +1555,7 @@ static int sikistir(const char *gir, const char *cik, const char *agac, int ir, 
     temizle(seq);
     double t = simdi() - T0; long kb = tepe_kb();
     printf("SONUC mod=c surum=%s kip=%s boy=%llu n=%llu bayt=%llu bpb=%.6f sure_s=%.1f tepe_MB=%.1f H=%d K=%d T=%d S=%d\n", SURUM,
-           kip == 2 ? "sakla" : kip ? "ham" : "dna", (unsigned long long)boy, (unsigned long long)n, (unsigned long long)szl,
+           kip == 2 ? "sakla" : kip ? "ham" : IKIBIT ? "2bit" : "dna", (unsigned long long)boy, (unsigned long long)n, (unsigned long long)szl,
            n ? 8.0 * (double)szl / (double)n : 0.0, t, kb / 1024.0, HBH, K2B, MTB, K2S);
     return 0;
 }
@@ -1540,7 +1570,8 @@ static int ac(const char *gir, const char *cik) {
     uint64_t boy = 0, oz = 0, n = 0; int kip = 0, bayrak = 0, ir = 1, rm = 1;
     char agac[16]; snprintf(agac, sizeof agac, "%s", VAR_AGAC);
     uint64_t ahn[AKN] = {0}, asn[AKN] = {0};
-    int iyi = hn >= 6 && !memcmp(hb, "VSC7", 4) && hb[4] <= 2 && hb[5] <= 2;
+    int ikibit = 0;
+    int iyi = hn >= 6 && !memcmp(hb, "VSC7", 4) && hb[4] <= 3 && hb[5] <= 2;
     const int alt = iyi ? hb[4] : 0;
     if (iyi) {
         o.i = 6; kip = hb[5]; boy = ok_vu(&o); oz = g64o(&o);
@@ -1548,8 +1579,9 @@ static int ac(const char *gir, const char *cik) {
     }
     if (iyi && !kip) {
         bayrak = ok_bayt(&o); n = ok_vu(&o);
-        iyi = !o.hata && bayrak <= 7 && n <= boy;
-        if (iyi && n) {
+        ikibit = bayrak >> 3 & 1;
+        iyi = !o.hata && bayrak <= 15 && n <= boy && (ikibit ? alt == 3 && !(bayrak & 4) : alt <= 2);
+        if (iyi && n && !ikibit) {
             HBH = ok_bayt(&o); K2B = ok_bayt(&o); MTB = ok_bayt(&o); R1B = ok_bayt(&o);
             yeni_ayar(alt >= 1);                    /* alt sürüm 0: v0.8 modeli; 1, 2: v0.9 alanları varsayılan (aşağıda değişebilir) */
             if (alt == 2 && (bayrak & 4)) NN = 0;   /* alt sürüm 2'nin varsayılanı: düzeltici ağ kapalı (-7) */
@@ -1576,7 +1608,7 @@ static int ac(const char *gir, const char *cik) {
         }
         for (int k = 0; k < AKN && iyi; k++) {
             ahn[k] = ok_vu(&o); asn[k] = ahn[k] ? ok_vu(&o) : 0;
-            iyi = !o.hata && ahn[k] <= 4 * boy + 64 && asn[k] <= (uint64_t)fsz;
+            iyi = !o.hata && ahn[k] <= 4 * boy + 64 && asn[k] <= (uint64_t)fsz && (!ikibit || asn[k] == ahn[k]);
         }
     }
     if (!iyi || o.hata) { fprintf(stderr, "bozuk ya da farkli surum dosya\n"); fclose(fi); return 1; }
@@ -1608,10 +1640,35 @@ static int ac(const char *gir, const char *cik) {
             if (!ahn[k]) continue;
             uint8_t *sb = (uint8_t *)malloc(asn[k] ? asn[k] : 1);
             if (!sb) { fprintf(stderr, "bellek yok\n"); return 1; }
-            if (fread(sb, 1, asn[k], fi) != asn[k] || !akis_ac(sb, asn[k], ahn[k], &a.ak[k])) tamam = 0;
+            if (fread(sb, 1, asn[k], fi) != asn[k]) tamam = 0;
+            else if (ikibit) tb_ekle(&a.ak[k], sb, asn[k]);
+            else if (!akis_ac(sb, asn[k], ahn[k], &a.ak[k])) tamam = 0;
             free(sb);
         }
-        if (tamam && n) {
+        if (tamam && n && ikibit) {                /* 2 bit DNA akışı: dosyanın kalanı tam ceil(n/4) bayt olmalı */
+            uint64_t pn = (n + 3) / 4;
+            int64_t yer = (int64_t)ftello(fi);
+            if (yer < 0 || (uint64_t)(fsz - yer) != pn) tamam = 0;
+            enum { PB = 1 << 20 }; uint8_t *pb = tamam ? (uint8_t *)malloc(PB) : NULL;
+            if (tamam && !pb) { fprintf(stderr, "bellek yok\n"); return 1; }
+            if (tamam) seq = (uint8_t *)buyuk(n);
+            for (uint64_t i = 0, kalan = pn; tamam && kalan;) {
+                size_t m = kalan < PB ? (size_t)kalan : PB;
+                if (fread(pb, 1, m, fi) != m) { tamam = 0; break; }
+                for (size_t j = 0; j < m; j++, i += 4) {
+                    const uint8_t x = pb[j];
+                    if (i + 4 <= n) { seq[i] = x >> 6; seq[i + 1] = x >> 4 & 3; seq[i + 2] = x >> 2 & 3; seq[i + 3] = x & 3; }
+                    else {                         /* son bayt: kullanılmayan bitler 0 olmalı */
+                        for (uint64_t t = 0; t < 4; t++) {
+                            const int v = x >> (6 - 2 * t) & 3;
+                            if (i + t < n) seq[i + t] = (uint8_t)v; else if (v) tamam = 0;
+                        }
+                    }
+                }
+                kalan -= m;
+            }
+            free(pb);
+        } else if (tamam && n) {
             if (!SESSIZ) fprintf(stderr, "VisionC %s | acma | %llu bayt, %llu baz | H=%d K=%d T=%d R=%d S=%d | plan %.2f GB\n", SURUM,
                                  (unsigned long long)boy, (unsigned long long)n, HBH, K2B, MTB, R1B, K2S, plan_bayt(n, rm, HBH, K2B, MTB, R1B) / 1e9);
             seq = (uint8_t *)buyuk(n);
@@ -1636,7 +1693,7 @@ static int ac(const char *gir, const char *cik) {
     if (!gecici_bitir(gec, cik)) { free(gec); return 1; }
     free(gec);
     double t = simdi() - T0; long kb = tepe_kb();
-    printf("SONUC mod=d surum=%s kip=%s boy=%llu n=%llu sure_s=%.1f tepe_MB=%.1f ozet=tamam\n", SURUM, kip == 2 ? "sakla" : kip ? "ham" : "dna",
+    printf("SONUC mod=d surum=%s kip=%s boy=%llu n=%llu sure_s=%.1f tepe_MB=%.1f ozet=tamam\n", SURUM, kip == 2 ? "sakla" : kip ? "ham" : ikibit ? "2bit" : "dna",
            (unsigned long long)boy, (unsigned long long)n, t, kb / 1024.0);
     return 0;
 }
@@ -1651,7 +1708,12 @@ int main(int argc, char **argv) {
         char o = argv[a][1];
         if (o == 'q') { SESSIZ = 1; a++; continue; }
         if (o == 'E' && !argv[a][2]) { ESKI = 1; a++; continue; }
-        if (o >= '1' && o <= '9' && !argv[a][2]) { SEVIYE = o - '0'; a++; continue; }
+        if (o >= '0' && o <= '9' && !argv[a][2]) {
+            if (o == '1' || o == '2') {
+                fprintf(stderr, "seviye 1 ve 2 henuz hazir degil; en hizli: -0 (2 bit, desen aramaz), sonra -3\n"); return 1;
+            }
+            SEVIYE = o - '0'; a++; continue;
+        }
         if (a + 1 >= argc) kullanim();
         const char *v = argv[a + 1];
         switch (o) {

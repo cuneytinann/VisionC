@@ -1,4 +1,4 @@
-# VisionC dosya biçimi VSC7 (v0.10; 1.0 adayı)
+# VisionC dosya biçimi VSC7 (v0.11; 1.0 adayı)
 
 Bütün sayılar küçük-endian. `vu` = işaretsiz LEB128 (7 bit/bayt, düşük bitler önce, en çok 10 bayt).
 `zz` = işaretli tamsayının zigzag'li `vu`'su (0, −1, 1, −2 … → 0, 1, 2, 3 …).
@@ -8,7 +8,7 @@ Bütün sayılar küçük-endian. `vu` = işaretsiz LEB128 (7 bit/bayt, düşük
 | Alan | Tür | Açıklama |
 |---|---|---|
 | imza | 4 bayt | `VSC7` |
-| alt sürüm | u8 | dosyayı açmak için gereken en düşük biçim sürümü: 0, 1 ya da 2 (aşağıda) |
+| alt sürüm | u8 | dosyayı açmak için gereken en düşük biçim sürümü: 0, 1, 2 ya da 3 (aşağıda) |
 | kip | u8 | 0 = FASTA/DNA ayrıştırma, 1 = ham (genel metin modeli), 2 = sakla (sıkıştırılmamış) |
 | boy | vu | özgün dosyanın bayt sayısı (< 2^32 − 16) |
 | özet | u64 | özgün dosyanın FNV-1a 64 özeti (başlangıç 0xcbf29ce484222325, çarpan 0x100000001b3) |
@@ -16,7 +16,8 @@ Bütün sayılar küçük-endian. `vu` = işaretsiz LEB128 (7 bit/bayt, düşük
 **Alt sürüm.** 0: v0.6–v0.8 açıcıları da açar. v0.9 şu durumlarda 0 yazar: kip 1, kip 2, baz içermeyen dosya (n = 0)
 ve v0.8 modeliyle (`-E`) sıkıştırılmış DNA; bu dosyalar v0.8'in ürettiğiyle bayt bayt aynıdır. 1: DNA akışı v0.9 modelinin
 alanlarını (YER, OZ) kullanır; v0.10'un `-8` çıktısı v0.9'un varsayılan çıktısıyla bayt bayt aynıdır. 2: v0.10'un varsayılan
-modeli (`-7`) b2 = 1 ile yazılmıştır. Açıcı 0, 1 ve 2'yi kabul eder, daha büyüğünü reddeder.
+modeli (`-7`) b2 = 1 ile yazılmıştır. 3: DNA akışı 2 bitlik (seviye 0, bayrak b3; v0.11 ve sonrası açar). Açıcı 0–3'ü kabul
+eder, daha büyüğünü reddeder.
 
 b2 = 1'in ("varsayılan model") anlamı alt sürüme bağlıdır: 0'da v0.8'in varsayılanı, 1'de v0.9'un varsayılanı (v0.10'da `-8`),
 2'de v0.10'un varsayılanı = v0.9'unki, düzeltici ağ kapalı (NN = 0; v0.10'da `-7`). Varsayılan seviye değiştikçe alt sürüm
@@ -28,15 +29,21 @@ artar; eski anlamlar değişmez.
 
 | Alan | Tür | Açıklama |
 |---|---|---|
-| bayrak | u8 | b0 = son satırın satır sonu var; b1 = temel satır sonu CRLF; b2 = model ayarları varsayılan |
+| bayrak | u8 | b0 = son satırın satır sonu var; b1 = temel satır sonu CRLF; b2 = model ayarları varsayılan; b3 = 2 bit DNA akışı (yalnız alt sürüm 3, b2 = 0) |
 | n | vu | DNA akışındaki baz sayısı (ACGT/acgt) |
-| tablolar | 4 × u8 | yalnız n > 0 ise: HBH, K2B, MTB, R1B (tablo bit sayıları) |
-| model ayarları | | yalnız n > 0 ve b2 = 0 ise: ağaç türü (`c`/`z`), ağaç sırası (4 × 2 bit), ir, model bayrakları (b0 tekrar kümeleri, b1 SSE, b2 indel, b3 ağ, b4 değiştirme), K2, K2S, MX, NLIM, NH, RK, S11, PA4, PB4 (u8), RMAX (vu), RG, RBETA, RLIM, IND_T, LWINIT, LR, LR2, NLR (8 × zz) |
+| tablolar | 4 × u8 | yalnız n > 0 ve b3 = 0 ise: HBH, K2B, MTB, R1B (tablo bit sayıları) |
+| model ayarları | | yalnız n > 0, b2 = 0 ve b3 = 0 ise: ağaç türü (`c`/`z`), ağaç sırası (4 × 2 bit), ir, model bayrakları (b0 tekrar kümeleri, b1 SSE, b2 indel, b3 ağ, b4 değiştirme), K2, K2S, MX, NLIM, NH, RK, S11, PA4, PB4 (u8), RMAX (vu), RG, RBETA, RLIM, IND_T, LWINIT, LR, LR2, NLR (8 × zz) |
 | v0.9 alanları | | yalnız n > 0, b2 = 0 ve alt sürüm 1 ise, model ayarlarının ardından: YER (u8), OZ (vu), YR (5 × u8), HAR, HAR2, GCR (u8), HAE[3], HAE2[3], GCE[3] (9 × vu) |
 | 4 akış dizini | | sırayla başlıklar, düzen, istisnalar, maske: her biri ham boy (vu); ham boy > 0 ise sıkışık boy (vu) |
 
-Hız seviyeleri (`-1..-9`) yalnız bu model ayarlarını seçer; seviye numarası dosyaya yazılmaz, açıcının bilmesi
-gerekmez (-8 dışındaki seviyeler b2 = 0 ile tam ayar bloğunu yazar).
+**2 bit DNA akışı (b3 = 1, seviye 0).** Model alanları yoktur. Dört akış ham saklanır: sıkışık boy = ham boy ve akışın
+baytları olduğu gibi. Akışlardan sonra dosyanın kalanı tam olarak ⌈n/4⌉ bayttır: her bayt 4 baz taşır, ilk baz en üst iki
+bitte (A = 0, C = 1, G = 2, T = 3); son bayttaki kullanılmayan bitler 0'dır (açıcı başka değeri bozuk sayar). DNA olmayan
+dosyalar seviye 0'da kip 2 ile (olduğu gibi) saklanır.
+
+Seviyeler (`-0..-9`) yalnız bu alanları seçer; seviye numarası dosyaya yazılmaz, açıcının bilmesi gerekmez. `-0` 2 bit
+akışıdır; `-1` ve `-2` ayrılmıştır (henüz yok); `-3`…`-9` modeldir (v0.10'un `-1`, `-3`, `-5`, `-6`, `-7`, `-8`, `-9`
+ayarları, çıktıları bayt bayt aynı). `-7` ve `-8` dışındaki model seviyeleri b2 = 0 ile tam ayar bloğunu yazar.
 Varsayılan model ayarları: `cift:ATCG`, ir 1, bütün bayraklar 1, K2 20, K2S 1, MX 3, NLIM 255, NH 32, RK 12, S11 16,
 PA4 6, PB4 2, RMAX 64, RG 58982, RBETA 58982, RLIM 589824, IND_T 65536, LWINIT −435412, LR 67109, LR2 33554, NLR 201327.
 
@@ -98,7 +105,7 @@ karıştırıcı ağırlıkları bayttaki bit önekiyle (256) seçilir, öğrenm
 
 ## 5. Denetim
 
-- `kod/test/tasinabilirlik.sh`: 12 derleme/mimari varyantı × 60 dosya (12 girdi × varsayılan ve `-E -8`, 12 ayar kümesi × 3 girdi; biri `-M` bütçesi),
+- `kod/test/tasinabilirlik.sh`: 12 derleme/mimari varyantı × 72 dosya (12 girdi × varsayılan, `-E -8` ve `-0`; 12 ayar kümesi × 3 girdi; biri `-M` bütçesi),
   bayt bayt aynı olmalı; `-E -8` çıktıları arşivdeki v0.8 kaynağının (`kod/visionc_v08.c`), `-8` çıktıları arşivdeki v0.9
   kaynağının (`kod/visionc_v09.c`) varsayılan çıktılarıyla bayt bayt aynı olmalı.
 - `kod/test/bulanik.py`: rastgele FASTA/ikili dosyaların gidiş-dönüşü ve bozulmuş .vc dosyaları (temizleyicili derleme).

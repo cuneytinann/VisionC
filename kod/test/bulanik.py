@@ -96,7 +96,9 @@ def secenek(rng):
     if rng.random() < 0.15:
         a.append('-E')
     if rng.random() < 0.3:
-        a.append('-' + str(rng.randint(1, 9)))
+        a.append('-' + str(rng.choice([0, 3, 4, 5, 6, 7, 8, 9])))   # 1 ve 2 henüz yok
+    elif rng.random() < 0.2:
+        a.append('-0')                                                # 2 bit yolu (ham akışlar) sık sınansın
     if rng.random() < 0.1:
         a += ['-M', rng.choice(['1.2G', '1300M', '1500000000'])]   # bellek bütçesi yolu (T2T kiti bunu kullanır)
     if rng.random() < 0.3:
