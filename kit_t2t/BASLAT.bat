@@ -3,6 +3,8 @@ setlocal
 chcp 65001 >nul
 title VisionC T2T
 cd /d "%~dp0"
+set "ADIM=%~1"
+if not defined ADIM set "ADIM=hepsi"
 set "D="
 for %%d in (Ubuntu Ubuntu-24.04 Ubuntu-22.04 Ubuntu-20.04) do (
   if not defined D (
@@ -18,10 +20,10 @@ if not exist "%USERPROFILE%\.wslconfig" (
   wsl --shutdown
   timeout /t 8 /nobreak >nul
 )
-echo Dagitim: %D%
+echo Dagitim: %D%   Is: %ADIM%
 echo Bu pencereyi KAPATMAYIN, bilgisayar uykuya gecmesin.
-echo Sonuclar: %~dp0sonuc\T2T_SONUC.txt
-wsl -d %D% --cd "%~dp0." bash t2t.sh hepsi
+echo Sonuclar: %~dp0sonuc\T2T_SONUC.txt  ^(ilerleme: sonuc\ILERLEME.txt, hiz testi: sonuc\HIZ_TAHMINI.txt^)
+wsl -d %D% --cd "%~dp0." bash t2t.sh %ADIM%
 echo.
 echo Betik bitti ya da durdu. Tekrar calistirirsaniz biten adimlari atlar.
 pause

@@ -1,32 +1,51 @@
-VisionC T2T kiti (kit sürümü 3: VisionC 0.11)
+VisionC T2T kiti (kit sürümü 5: VisionC 0.11.1, dört ayrı iş)
 JARVIS3'ün T2T sonucunu (Run56: 1,384 bit/baz) kendi bilgisayarında tekrar üretir ve VisionC'yi
-JARVIS3'ün ölçülen tepe belleğiyle aynı bütçede çalıştırır. Bütçe gerçek bellek kullanımını kapsar:
+JARVIS3'ün tepe belleğiyle aynı bütçede çalıştırır (VisionC önce koşarsa Run56'nın yayımlanan 13,7 GB'ı,
+JARVIS3 önce koşmuşsa onun bu makinede ölçülen tepe belleği). Bütçe gerçek bellek kullanımını kapsar:
 dizi, paketli kopyası ve bütün tablolar (VisionC planı yazdırır; gerçek tepe bellek planın altında kalır).
 Gereken: Windows + WSL2, 32 GB RAM (JARVIS3 Run56 ~13,7 GB kullanır), C: sürücüsünde 12 GB boş yer.
 
-1) BASLAT.bat'a çift tıkla.
+0) Önce istersen HIZ_TESTI.bat (ilk sefer ~15-25 dk: kurulum + ~1 GB indirme + ön işleme + iki araç
+   T2T'de 2,5'er dk). Bu makinede bütün kitin kaç saat süreceğini sonuc\HIZ_TAHMINI.txt'ye yazar.
+   Kurulum, indirme ve ön işleme saklanır; ardından BASLAT.bat bunları tekrar yapmaz.
+1) İşler ayrı ayrı (önerilen sıra; her biri bitince pencere durur, sonrakine sen karar verirsin):
+     1_VISIONC_SIKISTIR.bat   VisionC -7 ile sıkıştırma
+     2_VISIONC_AC.bat         VisionC açma + özgün diziyle bayt bayt karşılaştırma
+     3_JARVIS3_SIKISTIR.bat   JARVIS3 (Run56 ayarları) ile sıkıştırma
+     4_JARVIS3_AC.bat         JARVIS3 açma + karşılaştırma (yalnız JARVIS3'ün doğrulaması ve açma süresi için)
+   Biten iş tekrar çalıştırılırsa atlanır; bir iş, gerektirdiği önceki işi (ör. açma için sıkıştırma) önce yapar.
+   Hepsini arka arkaya koşturmak için BASLAT.bat (aynı sıra).
+   BASLAT.bat ya da bir iş dosyası ilk kez çalışınca:
    - WSL2 Ubuntu yoksa kurulumu başlatır (yönetici izni ister). Sonra bilgisayarı yeniden
      başlat, açılan Ubuntu penceresinde kullanıcı adı/şifre belirle, BASLAT.bat'a tekrar tıkla.
    - %UserProfile%\.wslconfig yoksa WSL bellek sınırını 24 GB yapar (varsayılan 16 GB)
      ve WSL'i bir kez kapatıp açar (açık WSL/Docker varsa kapanır). Dosya varsa dokunmaz;
      o durumda içindeki memory= değeri en az 16 GB olmalı.
-2) Betik sırayla: Ubuntu paketlerini kurar (Ubuntu şifren sorulur), JARVIS3'ün Mayıs 2024
-   sürümünü ve VisionC'yi derler, 3 MB yapay dizide ikisini test eder, T2T'yi indirir,
-   Run56 ile aynı ön işlemeyi yapar. Sonra (süreler tahmin):
+2) İlk çalışmada betik önce: Ubuntu paketlerini kurar (Ubuntu şifren sorulur), JARVIS3'ün Mayıs 2024
+   sürümünü ve VisionC'yi derler, 3 MB yapay dizide ikisini test eder, T2T'yi indirir, Run56 ile aynı
+   ön işlemeyi yapar (hız testi bunları yaptıysa tekrarlanmaz). İşlerin süresi (kaba tahmin; gerçeğini
+   hız testi ve ilerleme satırları verir):
+     VisionC -7 sıkıştırma          ~5-6 saat (varsayılan seviye)
+     VisionC -7 açma                ~5-6 saat
      JARVIS3 sıkıştırma             ~11 saat (yayımlanan: 641 dk, i7-6700)
-     VisionC -7 sıkıştırma + açma   ~5-6 saat + ~5-6 saat (varsayılan seviye)
-     JARVIS3 açma                   ~11 saat (yalnız JARVIS3'ün doğrulaması ve açma süresi için;
-                                    sonucu beklemek istemezsen bu adımda durdurabilirsin)
-   Her adım bitince sonuç dosyası güncellenir; istediğin yerde durdurabilirsin.
+     JARVIS3 açma                   ~11 saat
+   Uzun adımlarda dakikada bir ilerleme satırı çıkar: yüzde, hız, adımın kalan süresi ve bitiş saati, kalan
+   bütün işlerin tahmini bitişi (aynısı sonuc\ILERLEME.txt'de). Her adım bitince sonuç dosyası güncellenir; istediğin yerde durdurabilirsin.
    En yüksek oran seviyesi (-9) de istenirse Ubuntu'da:  VC_SEVIYE="7 9" bash t2t.sh hepsi
    (-9 her yönde -7'nin ~2 katı sürer; T2T parçasında kazancı yalnız %0,06 ölçüldü.)
 3) Pencereyi kapatma; bilgisayar uykuya geçmesin (Ayarlar > Sistem > Güç > Uyku: Hiçbir zaman).
-   Kapanırsa BASLAT.bat'ı tekrar çalıştır: biten adımları atlar, yarım kalanı baştan yapar.
-   Bu kitin eski sürümü (VisionC 0.4) çalıştırıldıysa: JARVIS3 ve veri adımları korunur,
+   Kapanırsa aynı iş dosyasını tekrar çalıştır: biten adımları atlar, yarım kalanı baştan yapar.
+   Kitin VisionC'si değişmişse (eski kit sürümü çalıştırıldıysa): JARVIS3 ve veri adımları korunur,
    VisionC yeniden derlenip test edilir.
 
+Güvenlik: kit yalnız bu bilgisayarın WSL'inde çalışır; başta "Çalıştığı yer: <bilgisayar adı>" yazar. SSH ile bağlı
+olunan uzak bir makinede (WSL değilse ya da SSH bağlantısı içindeyse) çalışmaz, durur.
+
 Sonuçlar: bu klasörde sonuc\T2T_SONUC.txt (her büyük adımdan sonra güncellenir).
-İlerleme (Ubuntu'da): tail -f ~/visionc_t2t/visionc7_c.log   ya da   cat ~/visionc_t2t/gunluk.txt
+İlerleme: sonuc\ILERLEME.txt (dakikada bir), günlük: sonuc\gunluk.txt.
+PowerShell'den: bu klasörde  .\1_VISIONC_SIKISTIR.bat  (ya da .\HIZ_TESTI.bat, .\BASLAT.bat)
+Ubuntu (WSL) içinden: cd /mnt/c/Users/<kullanıcı>/Downloads/VisionC/kit_t2t  ve  bash t2t.sh vc_c
+   (işler: vc_c, vc_d, jarvis_c, jarvis_d; hepsi; hiz)
 İndirilenler: Ubuntu paketleri (build-essential git seqtk wget python3), JARVIS3 kaynak kodu
 (github.com/cobilab/jarvis3), chm13v2.0.fa.gz (~1 GB, T2T resmi deposu
 s3-us-west-2.amazonaws.com/human-pangenomics, Run56 betiğindeki adres).

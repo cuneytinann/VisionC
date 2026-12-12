@@ -39,7 +39,7 @@
 #include <sys/mman.h>
 #endif
 
-#define SURUM "0.11"
+#define SURUM "0.11.1"
 
 /* -DZAMAN ile derlenirse bölüm bölüm işlemci döngüsü ölçümü (yalnız x86; normal derlemede kod üretmez) */
 #ifdef ZAMAN
@@ -708,7 +708,7 @@ static void run(int mode, uint8_t *seq, uint64_t n, int ir, int rm) {
     for (int k = 0; k < NYE; k++) in[NIN0 + k] = 0;
     uint64_t kh[NM], irh[NM];
     for (int m = 0; m < NM; m++) kh[m] = kova_karma(m, 0);
-    uint64_t adim = n / 100 + 1, sonraki = adim;
+    uint64_t adim = n / 1000 + 1, sonraki = adim;     /* binde bir: büyük dizide izleyici dakikada birkaç satır görür */
     KF.n = KR.n = 0; KF.mc = KR.mc = INT32_MIN;
     for (uint64_t i = 0; i < n; i++) {
         if (i == sonraki) { ilerleme(i, n, mode ? "acma" : "sikistirma"); sonraki += adim; }

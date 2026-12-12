@@ -8,7 +8,7 @@ Kayıpsız DNA sıkıştırıcı. Tek C dosyası, bağımlılık yok, kayan nokt
   (x86-64, ARM64, büyük-endian s390x, 32 bit x86 ve ARM) **aynı dosyayı** üretir. Bir makinede sıkıştırılan dosya
   başka bir makinede açılır.
 - Seviye yelpazesi `-0` (desen aramadan 2 bit, disk hızında) ile `-9` (en yüksek oran) arasında; varsayılan `-7`.
-- Sürüm: **0.11**.
+- Sürüm: **0.11.1**.
 
 ## Sonuçlar
 
@@ -120,8 +120,8 @@ Dosya biçiminin ve modelin tam tanımı: `kod/BICIM.md` ve `kod/visionc.c`.
 ## Doğrulama
 
 - **Taşınabilirlik matrisi** (`kod/test/tasinabilirlik.sh`): 12 derleme/mimari varyantı × 72 dosya; sıkıştırılmış
-  dosyalar bayt bayt aynı ve hepsi doğru açılıyor. Son sonuç: `sonuclar/tasinabilirlik_v011.txt` (0.11); önceki
-  sürümler: `tasinabilirlik_v10.txt`, `tasinabilirlik_v101.txt`.
+  dosyalar bayt bayt aynı ve hepsi doğru açılıyor. Son sonuç: `sonuclar/tasinabilirlik_v0111.txt` (0.11.1); önceki
+  sürümler: `tasinabilirlik_v011.txt`, `tasinabilirlik_v10.txt`, `tasinabilirlik_v101.txt`.
 - **Bozuk ve rastgele girdi testi** (`kod/test/bulanik.py`): UBSan + ASan derlemesiyle rastgele FASTA/ikili dosyalar,
   rastgele seçenekler ve bozulmuş .vc dosyaları; hata 0.
 - **Sürüm uyumu:** `-E -8` çıktısı VisionC 0.8'in, `-8` çıktısı 0.9'un varsayılan çıktısıyla bayt bayt aynı; eski
